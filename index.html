@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аптека — учебный прототип</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#/index" class="logo">
+        <!-- День 9: логотип с CSS/SVG-анимацией креста (современный аналог Flash) -->
+        <svg class="logo-animated" viewBox="0 0 120 40" width="120" height="40" role="img"
+             aria-label="Логотип аптеки: анимированный медицинский крест и надпись «Аптека» (CSS/SVG-анимация — аналог Flash)">
+          <g class="svg-cross__sway">
+            <polygon fill="#2e8b57" points="17,32 17,23 8,23 8,17 17,17 17,8 23,8 23,17 32,17 32,23 23,23 23,32"/>
+            <path fill="#246b44" d="M22,9 v9 v1 h9 v4 h-9 v9 v1 h-4 v-9 v-1 h-9 v-4 h9 v-9 v-1 h4 M23,8 h-6 v9 H8 v6 h9 v9 h6 v-9 h9 v-6 h-9 V8 L23,8z"/>
+          </g>
+          <text x="40" y="27" fill="#1d5636" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="21" font-weight="700">Аптека</text>
+        </svg>
+      </a>
+      <form class="search" id="header-search" role="search">
+        <img src="img/icon-search.svg" alt="" width="24" height="24" class="search__icon">
+        <input type="search" name="q" placeholder="Поиск по названию" aria-label="Поиск по названию">
+        <button type="submit">Найти</button>
+      </form>
+      <div class="header__contacts">
+        <a href="tel:+78001234567">
+          <img src="img/icon-phone.svg" alt="" width="24" height="24">
+          8 800 123-45-67
+        </a>
+        <span>
+          <img src="img/icon-clock.svg" alt="" width="24" height="24">
+          Ежедневно 8:00–22:00
+        </span>
+      </div>
+      <button class="burger btn-icon" aria-label="Открыть меню" aria-expanded="false">☰</button>
+    </div>
+    <nav class="nav" aria-label="Основное меню">
+      <ul class="container nav__list">
+        <li><a href="#/index" data-nav="index">Главная</a></li>
+        <li><a href="#/catalog" data-nav="catalog">Каталог</a></li>
+        <li><a href="#/about" data-nav="about">О компании</a></li>
+        <li><a href="#/contacts" data-nav="contacts">Контакты</a></li>
+        <li>
+          <a href="#/cart" class="nav__cart" data-nav="cart">
+            <img src="img/icon-cart.svg" alt="" width="24" height="24">
+            Корзина
+            <span class="cart-count" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page banner" id="banner" data-route="index">
+      <div class="container">
+        <div class="banner__inner">
+          <img class="banner__img" src="img/banners/banner-main.webp"
+               alt="Акция декабря: товары по специальной цене"
+               width="1200" height="400">
+          <div class="banner__text">
+            <h1>Аптека рядом с вами</h1>
+            <p>Лекарства, витамины и товары для здоровья с доставкой</p>
+            <a href="#/catalog" class="btn btn-accent">Перейти в каталог</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page how-to" data-route="index">
+      <div class="container">
+        <h2>Как пользоваться сайтом</h2>
+        <figure class="how-to__gif">
+          <img src="img/gif/how-to-use.gif" data-gif
+               alt="GIF-анимация: курсор перемещается по меню сайта — каталог товаров, о компании, контакты и оформление заказа"
+               width="1200" height="720" loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <section class="page categories" data-route="index">
+      <div class="container">
+        <h2>Категории</h2>
+        <ul class="categories__list">
+          <li><a href="#/catalog?category=medicines"><img src="img/icons/category-medicines.svg" alt="Иконка категории Лекарства" width="48" height="48">Лекарства</a></li>
+          <li><a href="#/catalog?category=vitamins"><img src="img/icons/category-vitamins.svg" alt="Иконка категории Витамины" width="48" height="48">Витамины</a></li>
+          <li><a href="#/catalog?category=mother"><img src="img/icons/category-mother.svg" alt="Иконка категории Мама и малыш" width="48" height="48">Мама и малыш</a></li>
+          <li><a href="#/catalog?category=care"><img src="img/icons/category-care.svg" alt="Иконка категории Уход" width="48" height="48">Уход</a></li>
+          <li><a href="#/catalog?category=tech"><img src="img/icons/category-tech.svg" alt="Иконка категории Медтехника" width="48" height="48">Медтехника</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page popular" data-route="index">
+      <div class="container">
+        <h2>Популярные товары</h2>
+        <div class="product-grid">
+          <article class="product-card">
+            <a href="#/product?id=paracetamol"><img src="img/paracetamol.jpg" alt="Парацетамол, таблетки 500 мг, 20 штук" width="400" height="400" loading="lazy"></a>
+            <h3><a href="#/product?id=paracetamol">Парацетамол</a></h3>
+            <p class="price">120 ₽</p>
+            <button class="btn btn-accent" data-add-to-cart="paracetamol">В корзину</button>
+          </article>
+          <article class="product-card">
+            <a href="#/product?id=vitamin-d3"><img src="img/vitamin-d3.jpg" alt="Витамин D3, упаковка 60 капсул" width="400" height="400" loading="lazy"></a>
+            <h3><a href="#/product?id=vitamin-d3">Витамин D3</a></h3>
+            <p class="price">590 ₽</p>
+            <button class="btn btn-accent" data-add-to-cart="vitamin-d3">В корзину</button>
+          </article>
+          <article class="product-card">
+            <a href="#/product?id=multivitamins-kids"><img src="img/multivitamins-kids.jpg" alt="Поливитамины для детей, жевательные таблетки" width="400" height="400" loading="lazy"></a>
+            <h3><a href="#/product?id=multivitamins-kids">Поливитамины детские</a></h3>
+            <p class="price">340 ₽</p>
+            <button class="btn btn-accent" data-add-to-cart="multivitamins-kids">В корзину</button>
+          </article>
+          <article class="product-card">
+            <a href="#/product?id=bandage"><img src="img/bandage.jpg" alt="Бинт стерильный медицинский, 5 м × 10 см" width="400" height="400" loading="lazy"></a>
+            <h3><a href="#/product?id=bandage">Бинт стерильный</a></h3>
+            <p class="price">85 ₽</p>
+            <button class="btn btn-accent" data-add-to-cart="bandage">В корзину</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page advantages" data-route="index">
+      <div class="container">
+        <h2>Почему мы</h2>
+        <ul class="advantages__list">
+          <li><img src="img/icons/adv-delivery.svg" alt="Пиктограмма доставки" width="32" height="32">Доставка по городу</li>
+          <li><img src="img/icons/adv-payment.svg" alt="Пиктограмма оплаты" width="32" height="32">Оплата при получении</li>
+          <li><img src="img/icons/adv-pharmacist.svg" alt="Пиктограмма консультации фармацевта" width="32" height="32">Консультация фармацевта</li>
+          <li><img src="img/icons/adv-clock.svg" alt="Пиктограмма часов работы" width="32" height="32">Работаем ежедневно</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="page contacts" data-route="index">
+      <div class="container">
+        <h2>Контакты</h2>
+        <address>
+          <p>г. Москва, ул. Примерная, д. 1</p>
+          <p><a href="tel:+78001234567">8 800 123-45-67</a></p>
+          <p>Ежедневно 8:00–22:00</p>
+        </address>
+      </div>
+    </section>
+
+    <section class="page" id="page-catalog" data-route="catalog">
+      <div class="container catalog-layout">
+        <aside class="filters" aria-label="Фильтры">
+          <h2>Категории</h2>
+          <ul>
+            <li><a href="#/catalog" data-category="">Все товары</a></li>
+          <li><a href="#/catalog?category=medicines" data-category="medicines">Лекарства</a></li>
+          <li><a href="#/catalog?category=vitamins" data-category="vitamins">Витамины</a></li>
+          <li><a href="#/catalog?category=mother" data-category="mother">Мама и малыш</a></li>
+          <li><a href="#/catalog?category=care" data-category="care">Уход</a></li>
+          <li><a href="#/catalog?category=tech" data-category="tech">Медтехника</a></li>
+          </ul>
+          <h2>Цена</h2>
+          <form class="filters__price" id="price-filter">
+            <label>от <input type="number" name="price_min" min="0" placeholder="0"></label>
+            <label>до <input type="number" name="price_max" min="0" placeholder="2 500"></label>
+            <button type="submit" class="btn btn-outline">Применить</button>
+            <a class="filters__reset" href="#/catalog">Сбросить фильтры</a>
+          </form>
+        </aside>
+
+        <section class="catalog" aria-label="Товары">
+          <h1>Каталог товаров</h1>
+          <p class="catalog__meta"></p>
+          <div class="product-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-product" data-route="product">
+      <div class="container product-page">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <a href="#/index">Главная</a> / <a href="#/catalog">Каталог</a> / <span>Товар</span>
+        </nav>
+
+        <article class="product-detail"></article>
+      </div>
+    </section>
+
+    <section class="page" id="page-cart" data-route="cart">
+      <div class="container cart-page">
+        <h1>Корзина</h1>
+
+        <p class="cart-empty" style="display:none"></p>
+
+        <table class="cart-table">
+          <thead>
+            <tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="cart-total"></p>
+
+        <section class="order-form">
+          <h2>Оформление заказа</h2>
+          <form data-validate novalidate>
+            <label>Имя
+              <input type="text" name="name" required>
+              <span class="field-error">Укажите имя</span>
+            </label>
+            <label>Телефон
+              <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__">
+              <span class="field-error">Укажите корректный телефон (не менее 10 цифр)</span>
+            </label>
+            <label>Комментарий
+              <textarea name="comment" rows="3"></textarea>
+            </label>
+            <button type="submit" class="btn btn-accent">Оформить заказ</button>
+          </form>
+          <p class="form-success" role="status">Заказ принят! Менеджер свяжется с вами по указанному телефону. (Учебный прототип — реальная отправка не выполняется.)</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-about" data-route="about">
+      <div class="container about-page">
+        <h1>О компании</h1>
+        <section>
+          <h2>О магазине</h2>
+          <p>«Аптека» — учебный прототип интернет-витрины аптеки. Мы представляем ассортимент лекарственных средств, витаминов, товаров для мам и малышей, предметов ухода и медицинской техники. Сайт помогает заранее узнать наличие и цену препарата, сравнить товары и оформить заказ без визита в аптеку.</p>
+          <p>Проект создан в рамках учебной практики: он демонстрирует структуру интернет-магазина аптеки — каталог с фильтрами и поиском, карточку товара, корзину и формы обратной связи.</p>
+        </section>
+        <section>
+          <h2>Доставка</h2>
+          <p>Доставка по городу осуществляется в течение дня. Заказы, оформленные до 18:00, доставляются в тот же день. Самовывоз из аптеки — ежедневно с 8:00 до 22:00 по адресу: г. Москва, ул. Примерная, д. 1.</p>
+        </section>
+        <section>
+          <h2>Оплата</h2>
+          <p>Оплата при получении наличными или картой. Для учебного прототипа онлайн-оплата не подключена.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="page" id="page-contacts" data-route="contacts">
+      <div class="container contacts-page">
+        <h1>Контакты</h1>
+        <address>
+          <p>Адрес: г. Москва, ул. Примерная, д. 1</p>
+          <p>Телефон: <a href="tel:+78001234567">8 800 123-45-67</a></p>
+          <p>Часы работы: ежедневно 8:00–22:00</p>
+        </address>
+
+        <section class="feedback">
+          <h2>Обратная связь</h2>
+          <form data-validate novalidate>
+            <label>Имя
+              <input type="text" name="name" required>
+              <span class="field-error">Укажите имя</span>
+            </label>
+            <label>Email
+              <input type="email" name="email" required placeholder="you@example.com">
+              <span class="field-error">Укажите корректный email</span>
+            </label>
+            <label>Сообщение
+              <textarea name="message" rows="4" required></textarea>
+              <span class="field-error">Напишите сообщение</span>
+            </label>
+            <button type="submit" class="btn btn-accent">Отправить</button>
+          </form>
+          <p class="form-success" role="status">Сообщение отправлено! Мы ответим вам на указанный email. (Учебный прототип — реальная отправка не выполняется.)</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#/index" class="logo">
+        <img src="img/logo.svg" alt="Логотип аптеки" width="120" height="40">
+      </a>
+      <nav aria-label="Меню в подвале">
+        <ul>
+          <li><a href="#/index">Главная</a></li>
+          <li><a href="#/catalog">Каталог</a></li>
+          <li><a href="#/about">О компании</a></li>
+          <li><a href="#/contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <p>© 2026 Аптека. Учебный прототип.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
